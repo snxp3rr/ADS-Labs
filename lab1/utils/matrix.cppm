@@ -49,13 +49,13 @@ public:
             for (std::size_t i = 0; i < rows * cols; ++i) {
                 data_[i] = dist(gen);
             }
-        }else {
-            T zero = T{};
-            using RealType = decltype(zero.real());
-            RealType r_lower = lower.real();
-            RealType r_upper = upper.real();
-
-            std::uniform_real_distribution<RealType> dist(r_lower, r_upper);
+        } else {
+            static_assert(is_complex_v<T>, "Unsupported element type");
+                
+            using RealType = typename T::value_type;
+                
+            std::uniform_real_distribution<RealType> dist(lower.real(), upper.real());
+                
             for (std::size_t i = 0; i < rows * cols; ++i) {
                 data_[i] = T(dist(gen), dist(gen));
             }
@@ -74,6 +74,26 @@ public:
             throw std::out_of_range("Index out of range");
         }
         return data_[i * cols_ + j];
+    }
+
+    bool operator==(const Matrix& other) const {
+        if (rows_ != other.rows_ || cols_ != other.cols_) {
+            return false;
+        }
+
+        for (std::size_t i = 0; i < rows_ * cols_; ++i) {
+            if constexpr (std::is_floating_point_v<T> || is_complex_v<T>) {
+                if (std::abs(data_[i] - other.data_[i]) > kEpsilon) {
+                    return false;
+                }
+            } else {
+                if (data_[i] != other.data_[i]) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
         bool operator!=(const Matrix& other) const {
@@ -136,7 +156,16 @@ public:
         if (scalar == T{}) {
             throw std::invalid_argument("Division by zero");
         }
-        return *this * (T{1} / scalar);
+
+        if constexpr (std::is_integral_v<T>) {
+            Matrix result(rows_, cols_, T{});
+            for (std::size_t i = 0; i < rows_ * cols_; ++i) {
+                result.data_[i] = data_[i] / scalar;
+            }
+            return result;
+        } else {
+            return *this * (T{1} / scalar);
+        }
     }
 
     T trace() const {
