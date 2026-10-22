@@ -4,31 +4,31 @@ import std;
 import matrix;
 
 export template <typename T>
-void luDecomposition(const Matrix<T>& A, Matrix<T>& L, Matrix<T>& U) {
-    std::size_t n = A.rows();
-
-    if (A.rows() != A.cols()) {
+void lu_decomposition(const Matrix<T>& source, Matrix<T>& lower, Matrix<T>& upper) {
+    if (source.rows() != source.cols()) {
         throw std::invalid_argument("Matrix must be square for LU decomposition");
     }
 
-    U = A;
-    L = Matrix<T>(n, n, T{});
+    const std::size_t n = source.rows();
+
+    upper = source;
+    lower = Matrix<T>(n, n, T{});
 
     for (std::size_t i = 0; i < n; ++i) {
-        L(i, i) = T{1};
+        lower(i, i) = T(1);
     }
 
     for (std::size_t k = 0; k < n; ++k) {
-        if (U(k, k) == T{}) {
+        if (upper(k, k) == T{}) {
             throw std::runtime_error("Zero pivot encountered. LU decomposition failed.");
         }
 
         for (std::size_t i = k + 1; i < n; ++i) {
-            T factor = U(i, k) / U(k, k);
-            L(i, k) = factor;
+            const T factor = upper(i, k) / upper(k, k);
+            lower(i, k) = factor;
 
             for (std::size_t j = k; j < n; ++j) {
-                U(i, j) = U(i, j) - factor * U(k, j);
+                upper(i, j) -= factor * upper(k, j);
             }
         }
     }
