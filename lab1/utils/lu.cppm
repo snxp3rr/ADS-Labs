@@ -28,7 +28,7 @@ void lu_decomposition(const Matrix<T>& source, Matrix<T>& lower, Matrix<T>& uppe
             lower(i, k) = factor;
 
             for (std::size_t j = k; j < n; ++j) {
-                upper(i, j) -= factor * upper(k, j);
+                upper(i, j) = upper(i, j) - factor * upper(k, j);
             }
         }
     }
