@@ -5,10 +5,10 @@ import std;
 export template <typename>
 struct IsComplex : std::false_type {};
 
-export template <typename U>
+template <typename U>
 struct IsComplex<std::complex<U>> : std::true_type {};
 
-export template <typename T>
+template <typename T>
 inline constexpr bool is_complex_v = IsComplex<T>::value;
 
 export template <typename T>
