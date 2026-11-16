@@ -59,6 +59,63 @@ public:
         clear();
     }
 
+    LinkedList(const LinkedList& other)
+        : head_(nullptr), tail_(nullptr), size_(0) {
+        for (Node<T>* current = other.head_; current != nullptr; current = current->next) {
+            push_tail(current->value);
+        }
+    }
+
+    LinkedList& operator=(const LinkedList& other) {
+        if (this != &other) {
+            clear();
+
+            for (Node<T>* current = other.head_; current != nullptr; current = current->next) {
+                push_tail(current->value);
+            }
+        }
+
+        return *this;
+    }
+
+    void push_tail(const T& value) {
+        Node<T>* node = new Node<T>{value, nullptr};
+
+        if (tail_ != nullptr) {
+            tail_->next = node;
+        } else {
+            head_ = node;
+        }
+
+        tail_ = node;
+        ++size_;
+    }
+
+    void push_tail(const LinkedList& other) {
+        for (Node<T>* current = other.head_; current != nullptr; current = current->next) {
+            push_tail(current->value);
+        }
+    }
+
+
+    std::size_t size() const {
+        return size_;
+    }
+
+    bool empty() const {
+        return size_ == 0;
+    }
+
+    void print(std::ostream& os) const {
+        for (Node<T>* current = head_; current != nullptr; current = current->next) {
+            if (current != head_) {
+                os << ' ';
+            }
+
+            os << current->value;
+        }
+    }
+
 };
 
 export template <typename T>
