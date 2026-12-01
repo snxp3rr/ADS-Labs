@@ -127,19 +127,19 @@ struct stats {
 
 ## 6. Графики
 
-![average: сравнения и копирования](other/lab3_average_log.png)
+![average: сравнения и копирования](lab3_average_log.png)
 
-![sorted: сравнения и копирования](other/lab3_sorted_log.png)
+![sorted: сравнения и копирования](lab3_sorted_log.png)
 
-![reversed: сравнения и копирования](other/lab3_reversed_log.png)
+![reversed: сравнения и копирования](lab3_reversed_log.png)
 
 **Замечание по масштабу**. На линейных графиках average и reversed кривые shell и merge сливаются с нулём: квадратичный взлёт insertion (6·10⁸ при n = 50 000) давит остальные линии. На sorted-графике, наоборот, видно, что shell растёт быстрее вставок и слияния (линейно-логарифмически против линейно) - главный нетривиальный результат. Для сравнения всех трёх на одном поле ниже даны log-log графики, где n² - прямая с наклоном 2, а n log n - почти прямая с наклоном ≈ 1:
 
 ![average log-log](other/lab3_average.png)
 
-![sorted log-log](other/lab3_sorted.png)
+![sorted log-log](lab3_sorted.png)
 
-![reversed log-log](other/lab3_reversed.png)
+![reversed log-log](lab3_reversed.png)
 
 ## 7. Выводы
 
