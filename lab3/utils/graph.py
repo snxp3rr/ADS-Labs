@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from collections import defaultdict
 
 points = defaultdict(list)
-with open("lab3_res.csv", newline="") as f:
+with open("other/lab3_res.csv", newline="") as f:
     for row in csv.DictReader(f):
         points[(row["algorithm"], row["case"])].append(
             (int(row["length"]),
