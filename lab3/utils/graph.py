@@ -12,7 +12,7 @@ with open("other/lab3_res.csv", newline="") as f:
              float(row["copy_count"]))
         )
 
-algorithms = ["insertion", "shell", "natural_merge"]
+algorithms = ["insertion", "shell", "merge"]
 cases = ["average", "sorted", "reversed"]
 colors = {"insertion": "tab:blue", "shell": "tab:orange", "natural_merge": "tab:green"}
 
