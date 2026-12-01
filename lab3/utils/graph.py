@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from collections import defaultdict
 
 points = defaultdict(list)
-with open("lab3_res.csv", newline="") as f:
+with open("other/lab3_res.csv", newline="") as f:
     for row in csv.DictReader(f):
         points[(row["algorithm"], row["case"])].append(
             (int(row["length"]),
@@ -19,7 +19,6 @@ colors = {"insertion": "tab:blue", "shell": "tab:orange", "merge": "tab:green"}
 
 saved = []
 
-# Линейные графики
 for case in cases:
     fig, axes = plt.subplots(1, 2, figsize=(14, 6))
     for metric, ax, title in [(1, axes[0], "comparisons"), (2, axes[1], "copies")]:
@@ -41,7 +40,6 @@ for case in cases:
     saved.append(name)
     plt.close(fig)
 
-# Log-log графики с теоретическим ориентиром n*log2(n)
 for case in cases:
     fig, axes = plt.subplots(1, 2, figsize=(15, 6))
     for metric, ax, title in [(1, axes[0], "comparisons"), (2, axes[1], "copies")]:
