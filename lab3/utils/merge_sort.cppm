@@ -12,7 +12,7 @@ struct run {
 
 }
 
-export stats natural_two_way_merge_sort(std::vector<int>& data) {
+export stats merge_sort(std::vector<int>& data) {
     stats result;
 
     const std::size_t n = data.size();

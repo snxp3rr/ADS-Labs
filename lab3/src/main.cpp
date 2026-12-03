@@ -107,7 +107,7 @@ int main() {
         const sorter sorters[] = {
             {"insertion", insertion_sort},
             {"shell", shell_sort},
-            {"merge", natural_two_way_merge_sort}
+            {"merge", merge_sort}
         };
 
         const data_case cases[] = {
