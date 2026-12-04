@@ -131,7 +131,7 @@ int main() {
         };
 
         const std::size_t average_runs = 100;
-        const std::uint64_t base_seed = 123456789ULL;
+        const std::uint64_t base_seed = 123456789;
 
         for (std::size_t n : lengths) {
             for (const sorter& sorter : sorters) {
